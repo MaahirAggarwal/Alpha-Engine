@@ -1,3 +1,5 @@
+import yfinance as yf
+import pandas as pd
 
 #read tickers from universe.csv, convert to list
 tickersList = pd.read_csv('data/universe.csv', header=None)
