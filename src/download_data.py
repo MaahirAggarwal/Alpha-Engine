@@ -12,4 +12,4 @@ for ticker in tickersForTraining
   allStockData.append(stockData)
   
 #combine stock data
-combined_df = pd.concat(allStockData)
+df = pd.concat(allStockData)
