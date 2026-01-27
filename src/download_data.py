@@ -12,9 +12,8 @@ tickers = list(tickers) + ["SPY"]
 allStockData = []
 
 # download data for each stock in universe.csv list
-for t in tickers:
-  stockData = yf.download(t, period = "15y", auto_adjust=True)
-  allStockData.append(stockData)
+stockData = yf.download(tickers, period = "15y", auto_adjust=True)
+allStockData.append(stockData)
 
 # combine stock data
 df = pd.concat(allStockData)
