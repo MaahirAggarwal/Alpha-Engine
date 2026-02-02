@@ -11,7 +11,7 @@ df = pd.read_csv(
 df.columns.names = ["Field", "Ticker"]
 df.index.name = "Date"
 
-long_df = (df.stack("Ticker", dropna=False).reset_index())
+long_df = (df.stack("Ticker", future_stack=True).reset_index())
 long_df.to_csv("./data/raw/clean_long.csv", index=False)
 
 #this is how many rows are missing from each column
