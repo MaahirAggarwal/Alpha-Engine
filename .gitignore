@@ -211,3 +211,6 @@ data/raw/stock_data.csv
 data/raw/*.csv
 
 data/processed/*.csv
+
+outputs/*.pkl
+outputs/*.csv
