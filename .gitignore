@@ -209,3 +209,5 @@ __marimo__/
 # Large data files
 data/raw/stock_data.csv
 data/raw/*.csv
+
+data/processed/*.csv
