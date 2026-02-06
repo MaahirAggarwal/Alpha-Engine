@@ -65,12 +65,23 @@ print("Calculating market benchmark features...")
 
 # Extract SPY returns
 spy_data = df[df['Ticker'] == 'SPY'][['Date', 'return_1d']].copy()
+spy_data = spy_data.sort_values("Date")
+
+# 1-day SPY return
 spy_data.columns = ['Date', 'spy_return_1d']
 
-# Merge SPY returns back to all stocks
+# 5-day forward SPY return
+spy_data["spy_forward_return_5d"] = (
+    spy_data["spy_return_1d"]
+    .rolling(window=5)
+    .apply(lambda x: (1 + x).prod() - 1, raw=True)
+    .shift(-4)  # forward-looking: next 5 trading days
+)
+
+# Merge SPY features back to all stocks
 df = df.merge(spy_data, on='Date', how='left')
 
-# Calculate excess return (stock return - market return)
+# Excess return (stock return - market return)
 df['excess_return_1d'] = df['return_1d'] - df['spy_return_1d']
 
 # ============================================
@@ -100,7 +111,7 @@ feature_cols = [
     'return_1d', 'return_5d', 'return_10d', 'return_20d', 'return_60d',
     'volatility_20d', 'volatility_60d', 
     'volume_change_1d', 'volume_ratio',
-    'spy_return_1d', 'excess_return_1d'
+    'spy_return_1d', 'spy_forward_return_5d', 'excess_return_1d'
 ]
 
 # Drop rows where features are missing
@@ -115,7 +126,7 @@ columns_to_keep = [
     'return_1d', 'return_5d', 'return_10d', 'return_20d', 'return_60d',
     'volatility_20d', 'volatility_60d',
     'volume_change_1d', 'volume_ratio',
-    'spy_return_1d', 'excess_return_1d',
+    'spy_return_1d', 'spy_forward_return_5d', 'excess_return_1d',
     # Labels
     'forward_return_5d', 'beats_spy_5d'
 ]
