@@ -56,7 +56,7 @@ comparison_table = pd.DataFrame({
 })
 
 print("\nComparison of Strategy vs. SPY:")
-print(comparison_table)
+print(comparison_table.to_string(index=False))
 
 # 4. Save to CSV
 print("\n[4/4] Saving evaluation metrics to CSV...")
