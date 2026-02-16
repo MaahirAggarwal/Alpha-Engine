@@ -63,7 +63,8 @@ for i in range(0, len(dates), 5):
     top10 = group.sort_values("predicted_proba", ascending=False).head(10)
 
     strategy_return = top10["forward_return_5d"].mean()
-    spy_return = top10["spy_forward_return_5d"].mean()
+    spy_data = df_test[(df_test["Date"] == date) & (df_test["Ticker"] == "SPY")]
+    spy_return = spy_data["forward_return_5d"].mean() if len(spy_data) > 0 else 0
 
     results.append({
         "Date": date,
