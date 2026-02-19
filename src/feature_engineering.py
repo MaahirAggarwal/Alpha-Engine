@@ -3,10 +3,7 @@ import numpy as np
 
 # Load the cleaned long-format data
 print("Loading data...")
-df = pd.read_csv("./data/raw/clean_long.csv")
-df['Date'] = pd.to_datetime(df['Date'])
-df = df.sort_values(['Ticker', 'Date']).reset_index(drop=True)
-
+df = pd.read_csv("./data/raw/clean_stock_data.csv")
 print(f"Loaded {len(df)} rows for {df['Ticker'].nunique()} tickers")
 
 # ============================================
