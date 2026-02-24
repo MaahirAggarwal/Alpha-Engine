@@ -3,6 +3,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import pickle
 
+st.set_page_config(page_title="Alpha Engine", layout="wide")
 st.title("Alpha Engine Dashboard")
 
 #PERSON A
@@ -20,13 +21,8 @@ st.title("Alpha Engine Dashboard")
 # Hint: Use plotly.graph_objects.Scatter with 2 traces
 # X-axis: Date, Y-axis: cumulative returns * 100
 
-import streamlit as st
-import pandas as pd
-import plotly.graph_objects as go
-import pickle
-
 # Page config
-st.set_page_config(page_title="Alpha Engine", layout="wide")
+
 
 # Title
 st.title("🚀 Alpha Engine - ML Stock Selection")
