@@ -19,7 +19,7 @@ def test_models(models, param_grids, X_train, X_test, y_train, y_test):
         search = RandomizedSearchCV(
             estimator=model, 
             param_distributions=grid, 
-            n_iter=2,
+            n_iter=10,
             scoring='accuracy', 
             cv=5,
             refit=True # Refits the best estimator on the entire training data by default
@@ -40,26 +40,28 @@ def test_models(models, param_grids, X_train, X_test, y_train, y_test):
         print("Best cross-validation score: ", search.best_score_)
         print(f"test score: {test_score}\n")
         print(results)
+        results.to_csv(f"./outputs/results_{model.__class__.__name__}.csv")
         
     return best_model, best_params
 
 def main():
     #load data
-    df = pd.read_csv('data/processed/features.csv')
+    df = pd.read_csv('data/processed/ta_features_with_label.csv')
     df['Date'] = pd.to_datetime(df['Date'])
-
-    df_clean = df.dropna(subset=['beats_spy_5d']).copy()
 
     #can change to add the other indicators when we have them
     feature_cols = [
-        'return_1d', 'return_5d', 'return_10d', 'return_20d', 'return_60d',
-        'volatility_20d', 'volatility_60d',
-        'volume_change_1d', 'volume_ratio',
-        'spy_return_1d', 'excess_return_1d'
+        "rsi_14", "roc_10",
+        "obv", "mfi_14",
+        "bb_width", "atr_14",
+        "ema_20", "sma_50",
+        "macd", "macd_diff",
+        "return_1d",
+        "spy_return_1d"
     ]
     # Features (X) and Labels (y)
-    X = df_clean[feature_cols].copy()
-    y = df_clean['beats_spy_5d'].copy()
+    X = df[feature_cols].copy()
+    y = df['beats_spy_5d'].copy()
     # Remove infinity and NaN values
     X = X.replace([np.inf, -np.inf], np.nan)
     X = X.fillna(0)  # Replace NaN with 0
@@ -68,7 +70,7 @@ def main():
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 
     #create default models
-    models = [xgb.XGBClassifier(), RandomForestClassifier()]
+    models = [xgb.XGBClassifier()]
     # reads from json to avoid wall of text in code
     param_grids = []
     with open("./src/parameters.json") as js:
