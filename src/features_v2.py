@@ -131,7 +131,7 @@ feature_cols = [
     'return_1d', 'return_5d', 'return_10d', 'return_20d', 'return_60d',
     'volatility_5d', 'volatility_10d', 'volatility_20d', 'volatility_60d',
     'volume_change_1d', 'volume_ratio', 'avg_volume_20d', 'avg_volume_10d',
-    'avg_volume_5d', 'spy_return_1d', 'spy_forward_return_5d', 'excess_return_1d'
+    'avg_volume_5d', 'spy_return_1d', 'spy_forward_return_5d', 'excess_return_1d', 'rsi'
 ]
 
 # Drop rows where features are missing
@@ -146,7 +146,7 @@ columns_to_keep = [
     'return_1d', 'return_5d', 'return_10d', 'return_20d', 'return_60d',
     'volatility_5d', 'volatility_10d', 'volatility_20d', 'volatility_60d',
     'volume_change_1d', 'volume_ratio', 'avg_volume_20d', 'avg_volume_10d', 'avg_volume_5d',
-    'spy_return_1d', 'spy_forward_return_5d', 'excess_return_1d',
+    'spy_return_1d', 'spy_forward_return_5d', 'excess_return_1d', 'rsi',
     # Labels
     'forward_return_5d', 'beats_spy_5d'
 ]
