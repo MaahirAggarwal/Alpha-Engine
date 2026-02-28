@@ -33,11 +33,11 @@ st.markdown("*Predicting stocks that outperform S&P 500*")
 # ============================================
 @st.cache_data
 def load_backtest_results():
-    return pd.read_csv('../outputs/backtest_results.csv')
+    return pd.read_csv('outputs/backtest_results.csv')
 
 @st.cache_data
 def load_evaluation_metrics():
-    return pd.read_csv('../outputs/evaluation_metrics.csv')
+    return pd.read_csv('outputs/evaluation_metrics.csv')
 
 backtest = load_backtest_results()
 metrics = load_evaluation_metrics()
@@ -149,12 +149,12 @@ st.caption("Built with Streamlit | Data: 2022-2024 | Model: XGBoost")
 # ============================================
 @st.cache_resource
 def load_model():
-    with open('../outputs/model.pkl', 'rb') as f:
+    with open('outputs/model.pkl', 'rb') as f:
         return pickle.load(f)
 
 @st.cache_data
 def load_test_predictions():
-    return pd.read_csv('../outputs/test_predictions.csv')
+    return pd.read_csv('outputs/test_predictions.csv')
 
 model = load_model()
 predictions = load_test_predictions()
@@ -213,8 +213,10 @@ st.markdown("*Which features matter most to the model?*")
 # Get feature importance from model
 feature_names = [
     'return_1d', 'return_5d', 'return_10d', 'return_20d', 'return_60d',
-    'volatility_20d', 'volatility_60d', 'volume_change_1d', 'volume_ratio',
-    'spy_return_1d', 'excess_return_1d'
+    'volatility_5d', 'volatility_10d', 'volatility_20d', 'volatility_60d',
+    'volume_change_1d', 'volume_ratio', 'avg_volume_20d',
+    'avg_volume_10d', 'avg_volume_5d',
+    'spy_return_1d', 'excess_return_1d', 'rsi'
 ]
 
 importance_df = pd.DataFrame({
