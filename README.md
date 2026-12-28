@@ -8,7 +8,7 @@
 ![pandas](https://img.shields.io/badge/Data-pandas-150458?logo=pandas&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 
-Alpha Engine was developed by a **six-member team at the UC Davis Machine Learning Student Network** during Winter 2026. The project brings together financial data engineering, machine learning, backtesting, and interactive visualization in a single research workflow.
+Alpha Engine was developed by a **five-member team at the UC Davis Machine Learning Student Network** during Winter 2026. The project brings together financial data engineering, machine learning, backtesting, and interactive visualization in a single research workflow.
 
 ## At a Glance
 
